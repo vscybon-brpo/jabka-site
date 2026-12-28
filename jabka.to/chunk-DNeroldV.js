@@ -1,0 +1,4 @@
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:{};e._posthogReleaseId=e._posthogReleaseId||"01a2b3a6-2414-0000-418a-fd7c6f3cc4b7";var n=(new e.Error).stack;n&&(e._posthogChunkIds=e._posthogChunkIds||{},e._posthogChunkIds[n]="57d5dcab-4bfa-57fb-8836-85e778887de3")}catch(e){}}();import{ua as R,ws as h}from"./main-C3Y7TW4P.js";h();var i=!1;typeof window<`u`&&(i=`IntersectionObserver`in window);function f(t,l={root:null,threshold:.3}){return new R(e=>{if(!i){e.next(!1),e.complete();return}let n=new IntersectionObserver(o=>{let v=o[o.length-1];e.next(v.isIntersecting)},l);e.add(()=>{n.unobserve(t),n.disconnect()}),n.observe(t)})}export{f as t};
+//# debugId=57d5dcab-4bfa-57fb-8836-85e778887de3
+
+//# chunkId=57d5dcab-4bfa-57fb-8836-85e778887de3

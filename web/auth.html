@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Jabka</title>
+  <link rel="icon" href="/assets/favicon-v2.ico">
+  <style>
+    @font-face { font-family: 'Sofia Sans'; src: url('/assets/fonts/sofia-sans/latin-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Sofia Sans'; src: url('/assets/fonts/sofia-sans/cyrillic-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'Sofia Sans'; src: url('/assets/fonts/sofia-sans/latin-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Sofia Sans'; src: url('/assets/fonts/sofia-sans/cyrillic-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    :root {
+      --bg: #0f1418; --panel: #171d22; --panel-2: #1c242b; --line: #2a343d; --line-2: #36424d;
+      --text: #f2f4f5; --muted: #9aa6b1; --green: #7CFF6B; --danger: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: 'Sofia Sans', Arial, sans-serif;
+      background:
+        radial-gradient(ellipse 900px 500px at 50% -10%, rgba(124,255,107,.10), transparent 70%),
+        radial-gradient(ellipse 600px 400px at 80% 100%, rgba(124,255,107,.05), transparent 70%),
+        linear-gradient(180deg, #0d1216 0%, #0f1418 100%);
+      color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
+    }
+    a { color: var(--green); text-decoration: none; }
+    .top { padding: 28px 24px; display: flex; align-items: center; justify-content: space-between; max-width: 1180px; width: 100%; margin: 0 auto; }
+    .logo img { height: 34px; display: block; }
+    .top-link { color: var(--muted); font-size: 15px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; transition: .2s; }
+    .top-link:hover { color: var(--text); border-color: var(--line-2); background: rgba(255,255,255,.03); }
+    .wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px 48px; }
+    .card {
+      width: 100%; max-width: 480px; background: linear-gradient(180deg, rgba(28,36,43,.96), rgba(23,29,34,.98));
+      border: 1px solid var(--line); border-radius: 24px; padding: 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35), 0 0 0 1px rgba(124,255,107,.04); position: relative; overflow: hidden;
+    }
+    .card::before { content:''; position:absolute; top:-120px; right:-120px; width:260px; height:260px; background:radial-gradient(circle, rgba(124,255,107,.12), transparent 70%); pointer-events:none; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--green); font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px; }
+    .eyebrow::before { content:''; width:7px; height:7px; background:var(--green); border-radius:50%; box-shadow:0 0 12px var(--green); }
+    h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.05; letter-spacing: -.01em; }
+    .sub { margin: 0 0 24px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+    .tabs { display:flex; gap:6px; background:#11171c; border:1px solid var(--line); border-radius:12px; padding:4px; margin-bottom:22px; }
+    .tab { flex:1; border:0; background:transparent; color:var(--muted); font:inherit; font-size:15px; font-weight:700; padding:11px 10px; border-radius:9px; cursor:pointer; transition:.2s; }
+    .tab:hover { color: var(--text); }
+    .tab.active { background:#202a32; color:var(--text); box-shadow: inset 0 0 0 1px #34414c; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .field { margin-bottom: 14px; }
+    label { display:block; margin-bottom:8px; font-size:14px; font-weight:600; color:#d7dfe6; }
+    input {
+      width:100%; background:#0f151a; border:1px solid #2d3842; color:var(--text); font:inherit; font-size:16px;
+      padding:14px 16px; border-radius:12px; outline:none; transition: border-color .2s, box-shadow .2s;
+    }
+    input::placeholder { color:#66737e; }
+    input:focus { border-color:#5a8f52; box-shadow:0 0 0 4px rgba(124,255,107,.08); }
+    .btn { width:100%; border:0; font:inherit; font-size:16px; font-weight:800; padding:15px 18px; border-radius:12px; cursor:pointer; transition: transform .06s, filter .2s, background .2s; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity:.6; cursor:not-allowed; }
+    .btn-primary { background: linear-gradient(180deg, #8dff7d 0%, #6ef05d 100%); color:#0f1a10; box-shadow:0 8px 24px rgba(124,255,107,.2); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.04); }
+    .msg { margin-top:14px; padding:12px 14px; border-radius:10px; font-size:14px; line-height:1.45; display:none; }
+    .msg.show { display:block; }
+    .msg.error { background: rgba(255,107,107,.1); border:1px solid rgba(255,107,107,.28); color:#ffb0b0; }
+    .msg.ok { background: rgba(124,255,107,.08); border:1px solid rgba(124,255,107,.25); color:#b9ffad; }
+    .hint { margin-top:18px; color:var(--muted); font-size:14px; line-height:1.55; text-align:center; }
+    .small { font-size:13px; color:#7f8b96; margin-top:10px; line-height:1.5; }
+    .user-bar { display:none; margin-bottom:18px; padding:14px 16px; background:rgba(124,255,107,.07); border:1px solid rgba(124,255,107,.2); border-radius:12px; align-items:center; justify-content:space-between; gap:12px; }
+    .user-bar.show { display:flex; }
+    .user-email { font-weight:700; word-break:break-word; }
+    .user-label { color:var(--muted); font-size:13px; margin-bottom:2px; }
+    .btn-ghost { background:transparent; border:1px solid var(--line-2); color:var(--text); padding:10px 14px; border-radius:10px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+    .btn-ghost:hover { background: rgba(255,255,255,.04); }
+    @media (max-width: 520px) { .card { padding:24px 20px; } h1 { font-size:30px; } }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a class="logo" href="/"><img src="/assets/logo-jabka.svg" alt="Jabka"></a>
+    <a class="top-link" href="/">На главную</a>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="eyebrow">Аккаунт</div>
+      <h1>Вход в Jabka</h1>
+      <p class="sub">Войдите или создайте аккаунт по email и паролю.</p>
+
+      <div id="userBar" class="user-bar">
+        <div>
+          <div class="user-label">Вы вошли как</div>
+          <div class="user-email" id="userEmail"></div>
+        </div>
+        <button class="btn-ghost" id="logoutBtn" type="button">Выйти</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="login" type="button">Вход</button>
+        <button class="tab" data-tab="register" type="button">Регистрация</button>
+      </div>
+
+      <div class="pane active" id="pane-login">
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Пароль</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Ваш пароль" required>
+          </div>
+          <button class="btn btn-primary" type="submit" id="loginBtn">Войти</button>
+        </form>
+      </div>
+
+      <div class="pane" id="pane-register">
+        <form id="registerForm">
+          <div class="field">
+            <label for="regEmail">Email</label>
+            <input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="regPassword">Пароль</label>
+            <input id="regPassword" type="password" autocomplete="new-password" placeholder="Минимум 8 символов" minlength="8" required>
+          </div>
+          <div class="field">
+            <label for="regPassword2">Повторите пароль</label>
+            <input id="regPassword2" type="password" autocomplete="new-password" placeholder="Ещё раз пароль" minlength="8" required>
+          </div>
+          <button class="btn btn-primary" type="submit" id="registerBtn">Создать аккаунт</button>
+          <div class="small">Аккаунт создаётся по email и паролю.</div>
+        </form>
+      </div>
+
+      <div id="msg" class="msg"></div>
+      <p class="hint">После входа вы вернётесь на сайт и сможете пользоваться аккаунтом.</p>
+    </div>
+  </div>
+
+  <script>
+    const msgEl = document.getElementById('msg');
+    const userBar = document.getElementById('userBar');
+    const userEmailEl = document.getElementById('userEmail');
+
+    function showMsg(text, type) {
+      msgEl.textContent = text;
+      msgEl.className = 'msg show ' + (type || '');
+    }
+    function clearMsg() {
+      msgEl.textContent = '';
+      msgEl.className = 'msg';
+    }
+    function setUser(user) {
+      if (user) { userBar.classList.add('show'); userEmailEl.textContent = user.email; }
+      else { userBar.classList.remove('show'); userEmailEl.textContent = ''; }
+    }
+    async function api(url, body) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify(body || {})
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || data.error || 'Ошибка запроса');
+      return data;
+    }
+    async function loadMe() {
+      try {
+        const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
+        if (!res.ok) return setUser(null);
+        const data = await res.json();
+        setUser(data.user || null);
+      } catch { setUser(null); }
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
+        clearMsg();
+      });
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMsg();
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      try {
+        const data = await api('/api/auth/login', {
+          email: document.getElementById('loginEmail').value.trim(),
+          password: document.getElementById('loginPassword').value
+        });
+        setUser(data.user);
+        showMsg('Вы вошли в аккаунт. Возвращаем на главную...', 'ok');
+        setTimeout(() => { window.location.href = '/'; }, 700);
+      } catch (err) {
+        showMsg(err.message || 'Не удалось войти.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMsg();
+      const pass = document.getElementById('regPassword').value;
+      const pass2 = document.getElementById('regPassword2').value;
+      if (pass !== pass2) return showMsg('Пароли не совпадают.', 'error');
+      const btn = document.getElementById('registerBtn');
+      btn.disabled = true;
+      try {
+        const data = await api('/api/auth/register', {
+          email: document.getElementById('regEmail').value.trim(),
+          password: pass
+        });
+        setUser(data.user);
+        showMsg('Аккаунт создан. Вы вошли в систему.', 'ok');
+        setTimeout(() => { window.location.href = '/'; }, 700);
+      } catch (err) {
+        showMsg(err.message || 'Не удалось зарегистрироваться.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      clearMsg();
+      try {
+        await api('/api/auth/logout', {});
+        setUser(null);
+        showMsg('Вы вышли из аккаунта.', 'ok');
+      } catch (err) {
+        showMsg(err.message || 'Не удалось выйти.', 'error');
+      }
+    });
+
+    loadMe();
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:{};e._posthogReleaseId=e._posthogReleaseId||"01a2b3a6-2414-0000-418a-fd7c6f3cc4b7";var n=(new e.Error).stack;n&&(e._posthogChunkIds=e._posthogChunkIds||{},e._posthogChunkIds[n]="39062d31-ec28-59bd-9450-73d75c6de64e")}catch(e){}}();import{Mi as Hm,_r as dt,ti as $,ws as h}from"./main-C3Y7TW4P.js";h();var o=class e extends dt{getCalendar(){return this.get(`/api/advent`)}getSummary(){return this.get(`/api/advent/summary`)}claimReward(t){return this.post(`/api/advent/claim-reward`,{captcha:t},{showNotifyOnError:!0})}static{this.ɵfac=(()=>{let t;return function(s){return(t||(t=Hm(e)))(s||e)}})()}static{this.ɵprov=$({token:e,factory:e.ɵfac,providedIn:`root`})}};export{o as t};
+//# debugId=39062d31-ec28-59bd-9450-73d75c6de64e
+
+//# chunkId=39062d31-ec28-59bd-9450-73d75c6de64e
